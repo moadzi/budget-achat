@@ -1,0 +1,5 @@
+<form class="panel form-card" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <app-situation-section [group]="form.controls.situation" />
+  <app-financing-section [group]="form.controls.financial" />
+  <button class="calculate-button" type="submit">Calculer mon budget</button>
+</form>

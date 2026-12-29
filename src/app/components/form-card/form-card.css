@@ -1,0 +1,11 @@
+:host { display: block; min-width: 0; }
+
+.form-card { display: flex; flex-direction: column; }
+
+app-financing-section {
+  margin-block: clamp(1rem, 1.45vw, 1.4rem) clamp(1.25rem, 2.1vw, 2rem);
+  padding-top: clamp(1rem, 1.35vw, 1.3rem);
+  border-top: 1px solid var(--color-border);
+}
+
+.calculate-button { margin-top: auto; }

@@ -1,0 +1,23 @@
+:host { display: block; min-width: 0; }
+
+section {
+  padding: clamp(1.25rem, 1.8vw, 1.7rem) clamp(1.25rem, 2.3vw, 2.15rem);
+  background: linear-gradient(115deg, var(--color-secondary), var(--color-secondary-dark));
+  border-radius: var(--radius-md);
+  color: var(--color-text-on-primary);
+}
+
+h2, p { margin: 0; }
+
+.price {
+  margin-top: var(--space-1);
+  font-size: var(--result-amount-size);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.caption { line-height: 1.25; font-size: var(--result-caption-size); }
+
+.price small { font-size: 0.75em; white-space: nowrap; }

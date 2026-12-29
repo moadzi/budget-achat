@@ -1,0 +1,14 @@
+footer {
+  width: var(--content-width);
+  margin: clamp(1.5rem, 2.45vw, 2.25rem) auto 0;
+  padding: var(--space-2) 0 var(--space-4);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: clamp(0.875rem, 1.15vw, 1.1rem);
+}
+strong { color: var(--color-text); font-size: 1.1em; }

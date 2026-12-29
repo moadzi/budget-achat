@@ -1,0 +1,59 @@
+:host { display: block; min-width: 0; }
+
+section {
+  display: grid;
+  gap: var(--field-gap);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 49%;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.money-field { grid-template-columns: minmax(0, 1fr) 35%; }
+.number-field { position: relative; min-width: 0; }
+
+input[type='number'], select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: var(--control-height);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  background: var(--color-surface);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='number'] { appearance: textfield; }
+input::-webkit-inner-spin-button { appearance: none; }
+
+.formatted-number {
+  position: absolute;
+  inset: 1px;
+  padding-inline: var(--space-4);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  overflow: hidden;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.number-field:focus-within .formatted-number { visibility: hidden; }
+
+input[aria-invalid='true'] { border-color: var(--color-error); }
+.error { margin: 0; color: var(--color-error); font-size: var(--font-size-sm); }
+
+@media (max-width: 29rem) {
+  .field { grid-template-columns: minmax(0, 1fr) 46%; }
+  .money-field { grid-template-columns: minmax(0, 1fr) 40%; }
+  input[type='number'], select, .formatted-number { padding-inline: var(--space-2); }
+}

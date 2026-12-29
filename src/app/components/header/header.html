@@ -1,0 +1,27 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/capacity" aria-label="Budget Achat – Accueil">
+      <img src="logo.png" alt="Budget Achat" />
+    </a>
+    <nav aria-label="Navigation principale">
+      <a routerLink="/capacity" routerLinkActive="active" ariaCurrentWhenActive="page">Capacité d’achat</a>
+      <a routerLink="/simulate" routerLinkActive="active" ariaCurrentWhenActive="page">Simuler un bien</a>
+    </nav>
+    <button class="help" type="button" (click)="help.showModal()">Comment ça marche ?</button>
+  </div>
+</header>
+
+<dialog #help aria-labelledby="help-title">
+  <h2 id="help-title">Comment ça marche ?</h2>
+  @if (isProject()) {
+    <p>Indiquez le prix du bien, votre apport et les conditions du prêt. Vous pouvez ajuster les frais d’achat, l’assurance, les charges et la taxe foncière avant de cliquer sur « Calculer mon budget ».</p>
+    <p>Le montant emprunté couvre le prix et les frais d’achat après déduction de votre apport. Le budget mensuel additionne la mensualité du prêt, l’assurance sur le capital initial, les charges et un douzième de la taxe foncière.</p>
+    <p>Le graphique indique le capital restant dû à chaque anniversaire du prêt.</p>
+  } @else {
+    <p>Renseignez vos revenus, vos crédits et votre épargne, puis choisissez les conditions du prêt. Cliquez sur « Calculer mon budget » pour actualiser l’estimation.</p>
+    <p>La mensualité disponible correspond à {{ percent.format(assumptions.incomeShare) }} des revenus, moins les crédits en cours. Elle inclut une assurance estimée à {{ percent.format(assumptions.annualInsurance) }} du capital initial par an.</p>
+    <p>Le prêt et votre apport couvrent le prix du bien et les frais d’achat, estimés à {{ percent.format(assumptions.purchaseFeeRate.old) }} dans l’ancien et {{ percent.format(assumptions.purchaseFeeRate.new) }} dans le neuf. L’épargne à conserver reste disponible.</p>
+    <p>Le prix, le prêt et les frais sont affichés au millier d’euros près à partir de 1 000 €.</p>
+  }
+  <form method="dialog"><button class="close" autofocus>Fermer</button></form>
+</dialog>

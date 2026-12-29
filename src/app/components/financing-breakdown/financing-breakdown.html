@@ -1,0 +1,21 @@
+<section class="panel detail-card" aria-labelledby="breakdown-title">
+  <h2 id="breakdown-title">Répartition du financement</h2>
+  <div class="bar" aria-hidden="true">
+    @if (result().loanAmount > 0) {
+      <div class="segment borrowed" [style.flex-grow]="result().loanAmount"
+        title="Montant emprunté : {{ result().loanAmount | euro:'estimate' }}">
+        <span>{{ result().loanAmount | euro:'estimate' }}</span>
+      </div>
+    }
+    @if (result().contribution > 0) {
+      <div class="segment contribution" [style.flex-grow]="result().contribution"
+        title="Apport utilisé : {{ result().contribution | euro }}">
+        <span>{{ result().contribution | euro }}</span>
+      </div>
+    }
+  </div>
+  <dl>
+    <div><dt>Montant emprunté</dt><dd>{{ result().loanAmount | euro:'estimate' }}</dd></div>
+    <div><dt>Frais d’achat estimés</dt><dd>{{ result().purchaseFees | euro:'estimate' }}</dd></div>
+  </dl>
+</section>

@@ -1,0 +1,8 @@
+<dl class="panel metric-list" aria-label="Détail du financement">
+  <div>
+    <dt title="Mensualité du prêt hors assurance">Coût du prêt<span class="sr-only"> hors assurance</span></dt>
+    <dd>{{ result().loanPayment | euro:'whole' }}<small>/mois</small></dd>
+  </div>
+  <div><dt>Frais d’achat</dt><dd>{{ result().purchaseFees | euro:'whole' }}</dd></div>
+  <div><dt>Montant emprunté</dt><dd>{{ result().loanAmount | euro:'whole' }}</dd></div>
+</dl>

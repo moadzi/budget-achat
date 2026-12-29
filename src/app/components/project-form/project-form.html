@@ -1,0 +1,46 @@
+<form class="panel form-card" #projectForm [formGroup]="form" (ngSubmit)="submit(projectForm)" aria-labelledby="project-title">
+  <h2 id="project-title">Votre projet</h2>
+  <app-project-number fieldId="property-price" label="Prix du bien" [minimum]="0.01" [control]="form.controls.propertyPrice" />
+  <app-project-number fieldId="contribution" label="Apport personnel" [control]="form.controls.contribution" />
+
+  <fieldset class="property-types property-options">
+    <legend class="sr-only">Type de bien</legend>
+    <label><input type="radio" formControlName="propertyType" value="old" />Ancien</label>
+    <label><input type="radio" formControlName="propertyType" value="new" />Neuf</label>
+  </fieldset>
+
+  <div class="terms">
+    <div>
+      <label for="project-duration">Durée du prêt</label>
+      <div class="choice-field">
+        <select id="project-duration" formControlName="loanDuration">
+          @for (year of years; track year) {
+            <option [ngValue]="year">{{ year }} ans</option>
+          }
+        </select>
+      </div>
+    </div>
+    <app-project-number fieldId="project-rate" label="Taux du prêt" unit="percent" [control]="form.controls.interestRate" />
+  </div>
+
+  <div class="options">
+    <details>
+      <summary>Frais d’achat et assurance</summary>
+      <div class="extra-fields">
+        <app-project-number fieldId="purchase-fees" label="Frais d’achat (% du prix)" unit="percent"
+          [placeholder]="'Automatique · ' + percent.format(defaultFees[form.controls.propertyType.value])"
+          [control]="form.controls.purchaseFeePercent" />
+        <app-project-number fieldId="insurance" label="Assurance annuelle (% du capital initial)" unit="percent"
+          [control]="form.controls.annualInsurancePercent" />
+      </div>
+    </details>
+    <details>
+      <summary>Charges et taxe foncière</summary>
+      <div class="extra-fields">
+        <app-project-number fieldId="charges" label="Charges mensuelles" [control]="form.controls.monthlyCharges" />
+        <app-project-number fieldId="property-tax" label="Taxe foncière annuelle" [control]="form.controls.annualPropertyTax" />
+      </div>
+    </details>
+  </div>
+  <button class="calculate-button" type="submit">Calculer mon budget</button>
+</form>

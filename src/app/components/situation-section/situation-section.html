@@ -1,0 +1,23 @@
+<section [formGroup]="group()" aria-labelledby="situation-title">
+  <h2 id="situation-title">Votre situation</h2>
+  @for (field of fields; track field.key) {
+    @let control = group().controls[field.key];
+    @let invalid = control.invalid && control.touched;
+    <div class="field money-field">
+      <label [for]="field.key">{{ field.label }}<span class="sr-only"> (en euros)</span></label>
+      <div class="number-field">
+        <input [id]="field.key" type="number" step="any" min="0"
+          [formControlName]="field.key" [required]="field.key === 'revenue'"
+          [attr.aria-invalid]="invalid" [attr.aria-describedby]="invalid ? field.key + '-error' : null" />
+        @if (control.value !== null) {
+          <span class="formatted-number" aria-hidden="true">{{ control.value | euro }}</span>
+        }
+      </div>
+    </div>
+    @if (invalid) {
+      <p class="error" [id]="field.key + '-error'">
+        {{ control.hasError('required') ? 'Indiquez vos revenus mensuels.' : 'Saisissez un montant positif ou nul.' }}
+      </p>
+    }
+  }
+</section>

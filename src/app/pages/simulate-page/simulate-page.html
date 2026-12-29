@@ -1,0 +1,13 @@
+<main class="simulator-page">
+  <app-page-intro heading="Ce bien rentre-t-il dans mon budget ?"
+    description="Calculez le coût réel de votre achat immobilier." />
+  <div class="simulator-layout">
+    <app-project-form (calculate)="calculate($event)" />
+    <div class="simulator-results">
+      <app-result-card [amount]="result().monthlyBudget" precision="whole" unit="mois"
+        heading="Budget logement mensuel" caption="Prêt, assurance, charges et taxe foncière" />
+      <app-project-costs [result]="result()" />
+      <app-repayment-chart [balances]="result().balances" />
+    </div>
+  </div>
+</main>

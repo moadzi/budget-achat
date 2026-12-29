@@ -1,0 +1,12 @@
+<main class="simulator-page">
+  <app-page-intro heading="Quel bien puis-je acheter ?"
+    description="Estimez votre budget immobilier selon vos revenus et votre apport." />
+  <div class="simulator-layout">
+    <app-form-card (calculate)="calculate($event)" />
+    <div class="simulator-results">
+      <app-result-card [amount]="result().propertyPrice" />
+      <app-capacity-metrics [result]="result()" />
+      <app-financing-breakdown [result]="result()" />
+    </div>
+  </div>
+</main>

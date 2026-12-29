@@ -1,0 +1,2 @@
+.chart { display: block; width: 100%; height: clamp(12.5rem, 16.65vw, 15.7rem); }
+p { color: var(--color-text-muted); }

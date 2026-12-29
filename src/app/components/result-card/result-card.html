@@ -1,0 +1,5 @@
+<section aria-labelledby="estimate-title">
+  <h2 id="estimate-title">{{ heading() }}</h2>
+  <p class="price" aria-live="polite" aria-atomic="true">{{ amount() | euro:precision() }}@if (unit()) { <small> / {{ unit() }}</small>}</p>
+  <p class="caption">{{ caption() }}</p>
+</section>

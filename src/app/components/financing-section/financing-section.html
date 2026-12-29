@@ -1,0 +1,39 @@
+<section [formGroup]="group()" aria-labelledby="financing-title">
+  <h2 id="financing-title">Votre financement</h2>
+  <div class="field">
+    <label for="duration">Durée du prêt</label>
+    <div class="choice-field">
+      <select id="duration" formControlName="duration">
+        @for (year of years; track year) {
+          <option [ngValue]="year">{{ year }} ans</option>
+        }
+      </select>
+    </div>
+  </div>
+  <div class="field">
+    <label for="interestRate">Taux du prêt<span class="sr-only"> (en pourcentage)</span></label>
+    <div class="choice-field number-field">
+      @let rate = group().controls.interestRate;
+      <input id="interestRate" type="number" min="0" step="any" required
+        list="loan-rates" formControlName="interestRate" [attr.aria-invalid]="rate.invalid && rate.touched"
+        [attr.aria-describedby]="rate.invalid && rate.touched ? 'rate-error' : null" />
+      @if (rate.value !== null) {
+        <span class="formatted-number" aria-hidden="true">{{ rateFormat.format(rate.value) }} %</span>
+      }
+      <datalist id="loan-rates">
+        @for (value of suggestedRates; track value) {
+          <option [value]="value">{{ rateFormat.format(value) }} %</option>
+        }
+      </datalist>
+    </div>
+  </div>
+  @if (group().controls.interestRate.invalid && group().controls.interestRate.touched) {
+    <p id="rate-error" class="error">Indiquez un taux positif ou nul.</p>
+  }
+  <fieldset class="property-type property-options">
+    <legend class="sr-only">Type de bien</legend>
+    <strong aria-hidden="true">Type de bien</strong>
+    <label><input type="radio" formControlName="propertyType" value="old" /> Ancien</label>
+    <label><input type="radio" formControlName="propertyType" value="new" /> Neuf</label>
+  </fieldset>
+</section>

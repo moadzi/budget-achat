@@ -1,0 +1,8 @@
+<section class="panel detail-card" aria-labelledby="repayment-title">
+  <h2 id="repayment-title">Capital restant à rembourser</h2>
+  @if (balances()[0][1] > 0) {
+    <div highchartsChart [options]="options()" class="chart"></div>
+  } @else {
+    <p>Votre apport couvre le prix du bien et les frais d’achat. Vous n’avez aucun capital à rembourser.</p>
+  }
+</section>
