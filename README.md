@@ -36,6 +36,14 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## Publishing to GitHub Pages
+
+1. In the repository's [Pages settings](https://github.com/moadzi/budget-achat/settings/pages), set **Build and deployment → Source** to **GitHub Actions**.
+2. Push to `main`. The **Unit tests and Pages** workflow runs the tests, builds the app, and publishes it if both steps pass. Pushes to other branches run the tests only.
+3. Open the [Actions tab](https://github.com/moadzi/budget-achat/actions/workflows/unit-tests.yml) to see the deployment status. After the first successful deployment, visit [Budget Achat](https://moadzi.github.io/budget-achat/).
+
+To build the same site locally, run `npm ci` and then `npm run build:pages`. The publishable files are in `dist/budget-achat/browser/`. The Pages build uses the repository path for assets and includes entry points for direct links to both simulators.
+
 ## Running unit tests
 
 To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
